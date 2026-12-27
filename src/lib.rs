@@ -178,10 +178,23 @@ mod tests {
     use std::collections::HashMap;
 
     use crate::{
-        account::Account,
+        account::{Account, DeepError},
         prelude::Valid,
         stg::{Setting, Stg, StgError, StgTrait},
     };
+
+    #[test]
+    fn errors_can_be_reported_as_standard_errors() {
+        let errors: [(&dyn std::error::Error, &str); 4] = [
+            (&StgError::None, "setting not found"),
+            (&StgError::WrongType, "setting has the wrong type"),
+            (&DeepError::NotFound, "child account not found"),
+            (&DeepError::EmptyVec, "account path is empty"),
+        ];
+        for (error, message) in errors {
+            assert_eq!(error.to_string(), message);
+        }
+    }
 
     #[test]
     fn stg_example() -> Result<(), StgError> {
