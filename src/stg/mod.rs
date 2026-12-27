@@ -332,11 +332,13 @@ pub trait StgTrait {
 }
 
 /// Errors for [Stg] and [StgTrait] methods
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, thiserror::Error)]
 #[allow(clippy::module_name_repetitions)]
 pub enum StgError {
     /// No value found, equivalent to None in Option()
+    #[error("setting not found")]
     None,
     /// Error of trying to convert to the wrong type,
+    #[error("setting has the wrong type")]
     WrongType, //todo!() change WrongType to contain the error Err(StgError::WrongType(Box<dyn core::any::Any>)),
 }

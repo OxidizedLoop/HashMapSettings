@@ -2035,10 +2035,12 @@ pub trait Incrementable {
 }
 
 /// Errors involving [Deep Functions](Account#deep-functions)
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, thiserror::Error)]
 pub enum DeepError {
     /// Error of providing a name of a [child](Account#accounts) Account that doesn't exist
+    #[error("child account not found")]
     NotFound,
     /// Error of providing a empty `Vec` to a deep function
+    #[error("account path is empty")]
     EmptyVec,
 }
